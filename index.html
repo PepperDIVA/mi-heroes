@@ -1,0 +1,1402 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Гайя — Звездный Танк | Полное Руководство</title>
+  
+  <!-- Google Fonts for High Fantasy Elegance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-dark: #0a0414;
+      --bg-card: rgba(22, 10, 36, 0.75);
+      --bg-card-hover: rgba(35, 16, 56, 0.88);
+      --gold-primary: #f2cf78;
+      --gold-bright: #ffe699;
+      --gold-dark: #b88628;
+      --gold-border: rgba(242, 207, 120, 0.35);
+      --purple-accent: #b565ff;
+      --purple-glow: rgba(181, 101, 255, 0.4);
+      --emerald-aura: rgba(128, 255, 194, 0.45);
+      --text-main: #f5edfc;
+      --text-muted: #bda8cf;
+      --border-radius-lg: 20px;
+      --border-radius-md: 12px;
+      --font-display: 'Cinzel', serif;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      line-height: 1.6;
+      padding-top: 72px; /* space for fixed top nav */
+    }
+
+    /* Ambient Background Image & Layers */
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background: url("https://files.jayflow.ai/static/jay-flow/01a212ed-3204-7afa-a9ec-efe22f0dadcd/artifact/images/default/01a21cdc-53aa-71d1-803f-97b54c88e62e/origin.jpg") center/cover no-repeat;
+      filter: brightness(0.35) contrast(1.15) saturate(1.2);
+      transform: scale(1.02);
+      transition: transform 0.8s ease-out;
+    }
+
+    .bg-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: radial-gradient(circle at 50% 30%, rgba(162, 59, 255, 0.15) 0%, rgba(10, 4, 20, 0.85) 65%, #07020d 100%),
+                  linear-gradient(to bottom, rgba(8, 2, 15, 0.7) 0%, rgba(10, 4, 20, 0.4) 40%, #08020f 95%);
+      pointer-events: none;
+    }
+
+    #particles-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Fixed Luxury Game Navigation Bar */
+    .top-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 70px;
+      z-index: 1000;
+      background: rgba(12, 5, 22, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(242, 207, 120, 0.3);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.7), 0 0 20px rgba(181, 101, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 20px;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      background: rgba(26, 12, 42, 0.7);
+      border: 1px solid rgba(242, 207, 120, 0.4);
+      color: var(--gold-bright);
+    }
+
+    .nav-btn:hover {
+      background: linear-gradient(135deg, rgba(242, 207, 120, 0.25), rgba(181, 101, 255, 0.35));
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 20px rgba(242, 207, 120, 0.4);
+      transform: translateY(-1px);
+      color: #fff;
+    }
+
+    .nav-btn-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      filter: drop-shadow(0 0 6px rgba(242, 207, 120, 0.6));
+    }
+
+    .nav-btn-icon svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+
+    .nav-btn-download {
+      background: linear-gradient(135deg, rgba(242, 207, 120, 0.2), rgba(181, 101, 255, 0.25));
+      border: 1px solid var(--gold-primary);
+      box-shadow: 0 0 16px rgba(242, 207, 120, 0.2);
+    }
+
+    .nav-btn-download:hover {
+      background: linear-gradient(135deg, #f2cf78, #d4982f);
+      color: #0b0314;
+      box-shadow: 0 0 25px rgba(242, 207, 120, 0.6);
+    }
+
+    .nav-btn-download:hover .nav-btn-icon svg {
+      fill: #0b0314;
+    }
+
+    .nav-center-decor {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--gold-primary);
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+
+    @media (max-width: 768px) {
+      .top-nav {
+        padding: 0 1rem;
+      }
+      .nav-center-decor {
+        display: none;
+      }
+      .nav-btn {
+        padding: 7px 14px;
+        font-size: 0.8rem;
+        letter-spacing: 1px;
+      }
+    }
+
+    /* Container */
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 2.2rem 1.5rem 5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Header Section with Badges Row */
+    .hero-header {
+      text-align: center;
+      margin-bottom: 3rem;
+      position: relative;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(3.5rem, 8.5vw, 6.8rem);
+      font-weight: 800;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      line-height: 1;
+      background: linear-gradient(180deg, #ffffff 15%, #ffe699 55%, #d4982f 90%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 45px rgba(242, 207, 120, 0.4);
+      margin-bottom: 1rem;
+    }
+
+    /* Sub-line directly below title: separate badges on same row */
+    .hero-badges-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      margin-top: 0.4rem;
+    }
+
+    .hero-badge-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 22px;
+      background: linear-gradient(135deg, rgba(32, 14, 52, 0.85), rgba(15, 6, 26, 0.95));
+      border: 1px solid var(--gold-border);
+      border-radius: 999px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5), 0 0 20px rgba(242, 207, 120, 0.15);
+      transition: all 0.3s ease;
+    }
+
+    .hero-badge-item:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold-primary);
+      box-shadow: 0 6px 25px rgba(242, 207, 120, 0.3);
+    }
+
+    .hero-badge-icon {
+      width: 26px;
+      height: 26px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 6px rgba(242, 207, 120, 0.7));
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .hero-badge-text {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      line-height: 1;
+    }
+
+    /* Hero Showcase Grid */
+    .hero-showcase {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 2.5rem;
+      margin-bottom: 3.5rem;
+      align-items: center;
+    }
+
+    @media (max-width: 1024px) {
+      .hero-showcase {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Character Portrait with Ornate Golden Frame */
+    .portrait-wrap {
+      position: relative;
+      border-radius: 28px;
+      padding: 14px;
+      background: linear-gradient(145deg, rgba(242, 207, 120, 0.4), rgba(181, 101, 255, 0.25), rgba(10, 4, 20, 0.95));
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), 0 0 40px rgba(181, 101, 255, 0.3);
+    }
+
+    .portrait-frame-inner {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      aspect-ratio: 4 / 3.4;
+      background-color: #0d0617;
+    }
+
+    .portrait-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 25%;
+      transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .portrait-wrap:hover .portrait-img {
+      transform: scale(1.04);
+    }
+
+    /* Ornate frame overlay edge */
+    .frame-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: url("https://files.jayflow.ai/static/jay-flow/01a212ed-3204-7afa-a9ec-efe22f0dadcd/artifact/images/default/01a21cdc-53d0-732a-baca-f7b720782c4d/origin.jpg") center/cover no-repeat;
+      mix-blend-mode: screen;
+      opacity: 0.72;
+      filter: contrast(1.3) brightness(1.1);
+    }
+
+    .portrait-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 1.6rem;
+      background: linear-gradient(to top, rgba(10, 4, 20, 0.96) 20%, rgba(10, 4, 20, 0.6) 65%, transparent 100%);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .character-info-title {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      color: #fff;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+      margin-bottom: 2px;
+    }
+
+    .tag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .mini-badge {
+      font-size: 0.72rem;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: rgba(181, 101, 255, 0.22);
+      border: 1px solid rgba(181, 101, 255, 0.45);
+      color: #f6e8ff;
+      font-weight: 500;
+      backdrop-filter: blur(4px);
+    }
+
+    .mini-badge.gold {
+      background: rgba(242, 207, 120, 0.2);
+      border-color: rgba(242, 207, 120, 0.5);
+      color: var(--gold-bright);
+    }
+
+    /* Hero Summary & Highlights Panel */
+    .hero-summary-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .role-banner-card {
+      background: var(--bg-card);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--border-radius-lg);
+      padding: 1.8rem 2.2rem;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .role-banner-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: linear-gradient(to bottom, var(--gold-primary), var(--purple-accent));
+    }
+
+    .role-banner-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.8rem;
+    }
+
+    .char-profile-title {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      color: var(--gold-bright);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .char-profile-desc {
+      font-size: 1rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    .char-profile-desc b {
+      color: #fff;
+    }
+
+    /* Key Numbers Grid */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    @media (max-width: 640px) {
+      .metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .metric-card {
+      background: rgba(20, 9, 34, 0.72);
+      border: 1px solid rgba(181, 101, 255, 0.25);
+      border-radius: var(--border-radius-md);
+      padding: 1.1rem;
+      text-align: center;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .metric-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold-primary);
+      box-shadow: 0 8px 25px rgba(242, 207, 120, 0.2);
+      background: rgba(30, 14, 50, 0.85);
+    }
+
+    .metric-val {
+      font-family: var(--font-display);
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+
+    .metric-val.purple {
+      color: #c77dff;
+    }
+
+    .metric-val.green {
+      color: #80ffc2;
+    }
+
+    .metric-lbl {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 600;
+    }
+
+    /* Section Separator */
+    .section-title-wrap {
+      text-align: center;
+      margin: 3rem 0 2rem;
+      position: relative;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .section-title::before,
+    .section-title::after {
+      content: '';
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-primary));
+    }
+
+    .section-title::after {
+      background: linear-gradient(90deg, var(--gold-primary), transparent);
+    }
+
+    /* Cards Layout Grid: Unified Continuous Flow */
+    .content-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+    }
+
+    @media (max-width: 960px) {
+      .content-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .skill-card {
+      background: var(--bg-card);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--border-radius-lg);
+      padding: 2rem;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(242, 207, 120, 0.7);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6), 0 0 30px rgba(181, 101, 255, 0.2);
+    }
+
+    .skill-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 10%;
+      right: 10%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+      opacity: 0.5;
+    }
+
+    .skill-card.span-full {
+      grid-column: 1 / -1;
+    }
+
+    /* Skill Card Flex Structure with Left-Aligned Icon */
+    .skill-layout-flex {
+      display: flex;
+      gap: 1.8rem;
+      align-items: flex-start;
+      height: 100%;
+    }
+
+    @media (max-width: 640px) {
+      .skill-layout-flex {
+        flex-direction: column;
+        gap: 1.2rem;
+        align-items: center;
+        text-align: center;
+      }
+    }
+
+    /* Skill Icon Golden & Emerald Glowing Circular Frame */
+    .skill-icon-outer {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      min-width: 96px;
+      min-height: 96px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, #ffe699, #d4982f 40%, #b565ff 75%, #80ffc2 100%);
+      box-shadow: 0 0 25px rgba(242, 207, 120, 0.4), 
+                  0 0 15px var(--emerald-aura),
+                  0 8px 20px rgba(0, 0, 0, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .skill-card:hover .skill-icon-outer {
+      transform: scale(1.06) rotate(3deg);
+      box-shadow: 0 0 35px rgba(242, 207, 120, 0.6), 
+                  0 0 25px rgba(128, 255, 194, 0.6),
+                  0 10px 25px rgba(0, 0, 0, 0.85);
+    }
+
+    .skill-icon-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #090312;
+      border: 2px solid rgba(255, 230, 153, 0.75);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .skill-icon-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .skill-card:hover .skill-icon-img {
+      transform: scale(1.1);
+    }
+
+    /* Right Content block of Skill Card */
+    .skill-content-block {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 1px dashed rgba(242, 207, 120, 0.2);
+    }
+
+    @media (max-width: 640px) {
+      .card-head {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+
+    .card-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      color: #fff;
+      letter-spacing: 0.5px;
+    }
+
+    .card-category-badge {
+      font-size: 0.75rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 1px;
+      white-space: nowrap;
+    }
+
+    .badge-active {
+      background: rgba(217, 75, 126, 0.2);
+      border: 1px solid rgba(217, 75, 126, 0.5);
+      color: #ff9bbb;
+    }
+
+    .badge-aura {
+      background: rgba(128, 255, 194, 0.15);
+      border: 1px solid rgba(128, 255, 194, 0.4);
+      color: #80ffc2;
+    }
+
+    .badge-passive {
+      background: rgba(181, 101, 255, 0.2);
+      border: 1px solid rgba(181, 101, 255, 0.45);
+      color: #ddb2ff;
+    }
+
+    .badge-ult {
+      background: linear-gradient(90deg, rgba(242, 207, 120, 0.25), rgba(181, 101, 255, 0.25));
+      border: 1px solid var(--gold-primary);
+      color: var(--gold-bright);
+    }
+
+    .badge-relic {
+      background: rgba(255, 215, 0, 0.18);
+      border: 1px solid rgba(255, 215, 0, 0.5);
+      color: #ffe680;
+    }
+
+    .badge-verdict {
+      background: rgba(255, 77, 77, 0.18);
+      border: 1px solid rgba(255, 77, 77, 0.45);
+      color: #ff9999;
+    }
+
+    /* Exact Verbatim Text Display */
+    .exact-quote-box {
+      background: rgba(10, 4, 18, 0.55);
+      border-left: 3px solid var(--gold-primary);
+      border-radius: 0 10px 10px 0;
+      padding: 1.1rem 1.3rem;
+      margin-bottom: 1.2rem;
+      font-size: 0.98rem;
+      line-height: 1.7;
+      color: #f0e6fa;
+      position: relative;
+    }
+
+    /* Relic styling: 3 clean paragraphs without paragraph numbering or labels */
+    .relic-paragraphs-container {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .relic-paragraph-item {
+      background: rgba(15, 6, 26, 0.65);
+      border-left: 3px solid #ffd700;
+      border-radius: 0 10px 10px 0;
+      padding: 1.15rem 1.4rem;
+      font-size: 0.98rem;
+      line-height: 1.75;
+      color: #f6ecff;
+      transition: background 0.2s ease, border-left-color 0.2s ease;
+      position: relative;
+    }
+
+    .relic-paragraph-item:hover {
+      background: rgba(24, 10, 40, 0.85);
+      border-left-color: var(--gold-bright);
+    }
+
+    .relic-paragraph-item::before {
+      content: '✦';
+      position: absolute;
+      top: 1.15rem;
+      right: 1.2rem;
+      font-size: 0.85rem;
+      color: rgba(242, 207, 120, 0.35);
+    }
+
+    .exact-quote-box.verdict-quote {
+      border-left-color: #ff5e7e;
+      background: rgba(30, 8, 20, 0.6);
+      font-size: 1.02rem;
+      line-height: 1.75;
+    }
+
+    .quote-label {
+      display: inline-block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--gold-dark);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    /* Stat chips attached to each skill */
+    .skill-highlights-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 0.8rem;
+    }
+
+    @media (max-width: 640px) {
+      .skill-highlights-row {
+        justify-content: center;
+      }
+    }
+
+    .chip-stat {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      background: rgba(242, 207, 120, 0.08);
+      border: 1px solid rgba(242, 207, 120, 0.25);
+      color: var(--gold-bright);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .chip-stat.glow {
+      background: rgba(181, 101, 255, 0.15);
+      border-color: rgba(181, 101, 255, 0.4);
+      color: #e5bfff;
+    }
+
+    /* Verdict Analysis Split */
+    .verdict-analysis-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+      margin-top: 1.2rem;
+    }
+
+    @media (max-width: 640px) {
+      .verdict-analysis-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .verdict-box {
+      border-radius: 10px;
+      padding: 1.1rem;
+      background: rgba(15, 6, 26, 0.7);
+    }
+
+    .verdict-box.pro {
+      border: 1px solid rgba(128, 255, 194, 0.3);
+    }
+
+    .verdict-box.con {
+      border: 1px solid rgba(255, 110, 110, 0.3);
+    }
+
+    .verdict-box-h {
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .verdict-box.pro .verdict-box-h {
+      color: #80ffc2;
+    }
+
+    .verdict-box.con .verdict-box-h {
+      color: #ff8585;
+    }
+
+    .verdict-box p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    /* Footer Note */
+    .footer {
+      text-align: center;
+      margin-top: 4.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(242, 207, 120, 0.15);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    /* =========================================================
+       PRINT OPTIMIZATIONS (Скачать гайд / PDF)
+       ========================================================= */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #1a1a1a !important;
+        padding-top: 0 !important;
+      }
+      .top-nav,
+      .bg-layer,
+      .bg-vignette,
+      #particles-canvas {
+        display: none !important;
+      }
+      .container {
+        max-width: 100% !important;
+        padding: 0.5cm !important;
+      }
+      .hero-title {
+        color: #111 !important;
+        -webkit-text-fill-color: #111 !important;
+        text-shadow: none !important;
+      }
+      .hero-badge-item,
+      .role-banner-card,
+      .metric-card,
+      .skill-card,
+      .exact-quote-box,
+      .relic-paragraph-item,
+      .verdict-box {
+        background: #fbfbfb !important;
+        border: 1px solid #ccc !important;
+        color: #222 !important;
+        box-shadow: none !important;
+        page-break-inside: avoid;
+      }
+      .exact-quote-box,
+      .relic-paragraph-item {
+        color: #111 !important;
+      }
+      .skill-card {
+        margin-bottom: 1rem !important;
+      }
+      .chip-stat,
+      .mini-badge {
+        border: 1px solid #888 !important;
+        color: #222 !important;
+        background: #eee !important;
+      }
+      .metric-val {
+        color: #222 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Texture Layer from Media Asset -->
+  <div class="bg-layer" id="bgLayer"></div>
+  <div class="bg-vignette"></div>
+
+  <!-- Ambient Magical Dust / Canvas Particles -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- Fixed Top Luxury Game Navigation Bar -->
+  <nav class="top-nav" aria-label="Панель навигации">
+    <!-- Left: Button "Герои" -->
+    <button class="nav-btn" id="heroesBtn" title="Вернуться к списку героев" onclick="window.history.length > 1 ? window.history.back() : window.scrollTo({top: 0, behavior: 'smooth'})">
+      <span class="nav-btn-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M11.67 3.87L9.9 2.1 0 12l9.9 9.9 1.77-1.77L3.54 12z"/>
+        </svg>
+      </span>
+      <span>Герои</span>
+    </button>
+
+    <div class="nav-center-decor">
+      <span>✦</span> • База Знаний • <span>✦</span>
+    </div>
+
+    <!-- Right: Button "Скачать гайд" -->
+    <button class="nav-btn nav-btn-download" id="downloadGuideBtn" title="Распечатать или сохранить гайд в PDF">
+      <span class="nav-btn-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/>
+        </svg>
+      </span>
+      <span>Скачать гайд</span>
+    </button>
+  </nav>
+
+  <div class="container">
+    
+    <!-- Top Header -->
+    <header class="hero-header">
+      <h1 class="hero-title">Гайя</h1>
+
+      <!-- Separate elements on the same horizontal row: Танк and Звездный with dedicated icons -->
+      <div class="hero-badges-row">
+        <!-- Badge 1: Танк -->
+        <div class="hero-badge-item">
+          <img 
+            src="https://files.jayflow.ai/static/jay-flow/01a212ed-3204-7afa-a9ec-efe22f0dadcd/artifact/images/default/01a21d2a-fe74-726c-84ea-91eeabd95c72/origin.webp" 
+            alt="Иконка: Танк" 
+            class="hero-badge-icon"
+          >
+          <span class="hero-badge-text">Танк</span>
+        </div>
+
+        <!-- Badge 2: Звездный -->
+        <div class="hero-badge-item">
+          <img 
+            src="https://files.jayflow.ai/static/jay-flow/01a212ed-3204-7afa-a9ec-efe22f0dadcd/artifact/images/default/01a21d2a-fe73-7ac0-b62e-7428631a6012/origin.webp" 
+            alt="Иконка: Звездный" 
+            class="hero-badge-icon"
+          >
+          <span class="hero-badge-text">Звездный</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Showcase: Framed Character Portrait & Metrics Overview -->
+    <section class="hero-showcase">
+      <!-- Portrait Card with "персонаж 1.jpg" and the Ornate Floral Frame Asset -->
+      <div class="portrait-wrap">
+        <div class="portrait-frame-inner">
+          <img 
+            src="https://files.jayflow.ai/static/jay-flow/01a212ed-3204-7afa-a9ec-efe22f0dadcd/artifact/images/default/01a21d2a-fecb-750c-a82a-c7bd9dc1558d/origin.jpg" 
+            alt="Гайя — Звездный Танк" 
+            class="portrait-img"
+          >
+          <!-- Ornate frame overlay blended on top -->
+          <div class="frame-overlay" title="Декоративная винтажная рамка"></div>
+          
+          <div class="portrait-caption">
+            <div>
+              <div class="character-info-title">Гайя</div>
+              <div class="tag-cloud">
+                <span class="mini-badge gold">Танк</span>
+                <span class="mini-badge gold">Звездный</span>
+                <span class="mini-badge">АоЕ Исцеление</span>
+                <span class="mini-badge">Снижение Урона</span>
+                <span class="mini-badge">Щиты</span>
+                <span class="mini-badge">Иммунитет к Контролю</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Strategic Matrix -->
+      <div class="hero-summary-panel">
+        
+        <div class="role-banner-card">
+          <div class="role-banner-header">
+            <div class="char-profile-title">
+              <span>🌸</span> Роль и Стратегическое Назначение
+            </div>
+            <span class="mini-badge gold">Tier S/A</span>
+          </div>
+          <p class="char-profile-desc">
+            <b>Гайя</b> — элитный звездный танк поддержки. Со старта боя разворачивает «Область Благодати», обеспечивая непрерывную регенерацию команды, колоссальное поглощение входящего урона, надежные щиты от пораженных врагов и экстренное воскрешение тиммейтов через Цветки жизни.
+          </p>
+        </div>
+
+        <!-- 6 Rapid Stat Value Cards extracted from Skills -->
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-val">+50%</div>
+            <div class="metric-lbl">Макс. HP (База + Стек)</div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-val purple">50%</div>
+            <div class="metric-lbl">Масс-хил с ульты</div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-val green">-40%</div>
+            <div class="metric-lbl">Урона по союзникам</div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-val">-45%</div>
+            <div class="metric-lbl">Урона по Гайе (5×9%)</div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-val purple">+400</div>
+            <div class="metric-lbl">Энергии топ-ДД</div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-val green">-30%</div>
+            <div class="metric-lbl">Атаки врагов (Скил 1)</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Section Heading -->
+    <div class="section-title-wrap">
+      <h2 class="section-title">Способности и Аналитика</h2>
+    </div>
+
+    <!-- Unified, Continuous Infographic Grid (No Filter Tabs) -->
+    <div class="content-grid" id="skillsGrid">
+
+      <!-- Скил 1 -->
+      <article class="skill-card">
+        <div class="skill-layout-flex">
+          <!-- Icon on Left -->
+          <div class="skill-icon-outer" title="Иконка: Скил 1">
+            <div class="skill-icon-inner">
+              <img 
+                src="https://files.jayflow.ai/static/jay-flow/01a212ed-3204-7afa-a9ec-efe22f0dadcd/artifact/images/default/01a21cfb-8599-7580-8a7a-5a46fec1c214/origin.webp" 
+                alt="Иконка: Скил 1" 
+                class="skill-icon-img"
+              >
+            </div>
+          </div>
+
+          <!-- Content on Right -->
+          <div class="skill-content-block">
+            <div class="card-head">
+              <div class="card-title-group">
+                <h3 class="card-title">Скил 1</h3>
+                <div class="quote-label">Урон, Снижение Атаки & Щит</div>
+              </div>
+              <span class="card-category-badge badge-active">Активный скилл</span>
+            </div>
+
+            <div class="exact-quote-box">
+              Наносит урон, равный 220% от силы атаки, окружающим врагам и снижает силу атаки пораженных врагов на 30% в течение 5 секунд. За каждого пораженного врага получает щит, поглощающий урон, равный 12% от максимального запаса здоровья, в течение 8 секунд.
+            </div>
+
+            <div class="skill-highlights-row">
+              <span class="chip-stat">💥 220% АоЕ урона</span>
+              <span class="chip-stat glow">📉 -30% Атаки врагам (5 сек)</span>
+              <span class="chip-stat">🛡️ Щит: +12% макс. HP за врага (8 сек)</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Скил 2 -->
+      <article class="skill-card">
+        <div class="skill-layout-flex">
+          <!-- Icon on Left -->
+          <div class="skill-icon-outer" title="Иконка: Скил 2">
+            <div class="skill-icon-inner">
+              <img 
+                src="https://files.jayflow.ai/static/jay-flow/01a212ed-3204-7afa-a9ec-efe22f0dadcd/artifact/images/default/01a21cfb-853d-7d3d-b9d7-8dbdedf82585/origin.webp" 
+                alt="Иконка: Скил 2" 
+                class="skill-icon-img"
+              >
+            </div>
+          </div>
+
+          <!-- Content on Right -->
+          <div class="skill-content-block">
+            <div class="card-head">
+              <div class="card-title-group">
+                <h3 class="card-title">Скил 2</h3>
+                <div class="quote-label">Область Благодати & Постоянный Реген</div>
+              </div>
+              <span class="card-category-badge badge-aura">Аура / Пассивный скилл</span>
+            </div>
+
+            <div class="exact-quote-box">
+              В начале битвы Гайя активирует Область Благодати. Все союзники восстанавливают здоровье в размере 3% от максимального здоровья Гайи в секунду, а эффекты лечения и щита, которые они получают, увеличиваются на 20%. Сама Гайя восстанавливает здоровье в размере 5% от своего максимального запаса здоровья в секунду.
+            </div>
+
+            <div class="skill-highlights-row">
+              <span class="chip-stat">🌿 Союзникам: +3% HP Гайи/сек</span>
+              <span class="chip-stat glow">💚 +20% к лечению и щитам пати</span>
+              <span class="chip-stat">✨ Гайе: +5% макс. HP/сек</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Скил 3 -->
+      <article class="skill-card">
+        <div class="skill-layout-flex">
+          <!-- Icon on Left -->
+          <div class="skill-icon-outer" title="Иконка: Скил 3">
+            <div class="skill-icon-inner">
+              <img 
+                src="https://files.jayflow.ai/static/jay-flow/01a212ed-3204-7afa-a9ec-efe22f0dadcd/artifact/images/default/01a21cfb-85fe-72c2-b8a9-b0e831709db9/origin.webp" 
+                alt="Иконка: Скил 3" 
+                class="skill-icon-img"
+              >
+            </div>
+          </div>
+
+          <!-- Content on Right -->
+          <div class="skill-content-block">
+            <div class="card-head">
+              <div class="card-title-group">
+                <h3 class="card-title">Скил 3</h3>
+                <div class="quote-label">Нарастающий Запас Здоровья</div>
+              </div>
+              <span class="card-category-badge badge-passive">Пассивный скилл</span>
+            </div>
+
+            <div class="exact-quote-box">
+              Гайя увеличивает максимальное количество здоровья на 20% в бою. Каждый раз, когда используется ульта, максимальное количество здоровья дополнительно увеличивается на 6%, до 5 стаков.
+            </div>
+
+            <div class="skill-highlights-row">
+              <span class="chip-stat">❤️ +20% HP сразу в бою</span>
+              <span class="chip-stat glow">📈 +6% за каждый каст ульты</span>
+              <span class="chip-stat">🏆 До +50% суммарного запаса HP</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Ульта -->
+      <article class="skill-card">
+        <div class="skill-layout-flex">
+          <!-- Icon on Left -->
+          <div class="skill-icon-outer" title="Иконка: Ульта">
+            <div class="skill-icon-inner">
+              <img 
+                src="https://files.jayflow.ai/static/jay-flow/01a212ed-3204-7afa-a9ec-efe22f0dadcd/artifact/images/default/01a21cfb-84f7-714f-9f30-5d728fcc94f7/origin.webp" 
+                alt="Иконка: Ульта" 
+                class="skill-icon-img"
+              >
+            </div>
+          </div>
+
+          <!-- Content on Right -->
+          <div class="skill-content-block">
+            <div class="card-head">
+              <div class="card-title-group">
+                <h3 class="card-title">Ульта</h3>
+                <div class="quote-label">Массовое Восстановление & Абсолютная Защита</div>
+              </div>
+              <span class="card-category-badge badge-ult">Абсолютное умение</span>
+            </div>
+
+            <div class="exact-quote-box">
+              Мгновенно восстанавливает здоровье, равное 50% от максимального здоровья Гайи, всем союзникам. В течение следующих 8 секунд эффект восстановления от «Области благодати» удваивается, а получаемый всеми союзниками урон снижается на 40%, на это время сам Гайя становится невосприимчива к эффектам контроля.
+            </div>
+
+            <div class="skill-highlights-row">
+              <span class="chip-stat glow">🌟 Мгновенно: 50% макс. HP всем</span>
+              <span class="chip-stat">🛡️ -40% входящего урона пати (8 сек)</span>
+              <span class="chip-stat">⚡ 2x Регенерация в Области Благодати</span>
+              <span class="chip-stat glow">👑 Иммунитет к контролю (8 сек)</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Релик (Clean 3 paragraphs without any labels or numbering) -->
+      <article class="skill-card span-full">
+        <div class="skill-layout-flex">
+          <!-- Icon on Left -->
+          <div class="skill-icon-outer" title="Иконка: Реликвия">
+            <div class="skill-icon-inner">
+              <img 
+                src="https://files.jayflow.ai/static/jay-flow/01a212ed-3204-7afa-a9ec-efe22f0dadcd/artifact/images/default/01a21cfb-85ba-7c12-8a7d-ae594ee4dba2/origin.webp" 
+                alt="Иконка: Релик" 
+                class="skill-icon-img"
+              >
+            </div>
+          </div>
+
+          <!-- Content on Right -->
+          <div class="skill-content-block">
+            <div class="card-head">
+              <div class="card-title-group">
+                <h3 class="card-title">Релик</h3>
+                <div class="quote-label">Цветок Жизни, Цветок Энергии & Защита Союзников</div>
+              </div>
+              <span class="card-category-badge badge-relic">Реликвия</span>
+            </div>
+
+            <!-- The three verbatim paragraphs without numbering or labels -->
+            <div class="relic-paragraphs-container">
+              <div class="relic-paragraph-item">
+                Избыточное восстановление здоровья от исцеления, полученного Гайей, сохраняется автоматически. Генерирует «Цветок жизни» за каждые 50% избыточного восстановления здоровья. Когда любой союзник находится на грани смерти, она использует «Цветок жизни», чтобы восстановить ему здоровье.
+              </div>
+
+              <div class="relic-paragraph-item">
+                За каждого союзника, защищенного Областью Благодати на поле боя, получаемый Гайей урон снижается на 9%, до 5 стаков.
+              </div>
+
+              <div class="relic-paragraph-item">
+                За каждые 3 созданных «Цветка жизни» следующее исцеление, вызывающее переизбыток здоровья в размере 50% от максимального запаса здоровья, создаёт «Цветок энергии», восстанавливая 400 энергии союзнику с наибольшей силой атаки и увеличивая его силу атаки на 40% в течение 6 секунд.
+              </div>
+            </div>
+
+            <div class="skill-highlights-row">
+              <span class="chip-stat">🌺 Оверхил переходит в «Цветок жизни» (спасение союзника)</span>
+              <span class="chip-stat glow">🛡️ До -45% урона Гайе (9% × 5 союзников)</span>
+              <span class="chip-stat">⚡ «Цветок энергии»: +400 энергии топ-ДД</span>
+              <span class="chip-stat glow">⚔️ +40% атаки топ-ДД на 6 секунд</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Вывод (Full-width card verbatim) -->
+      <article class="skill-card span-full">
+        <div class="card-head">
+          <div class="card-title-group">
+            <h3 class="card-title">Вывод</h3>
+            <div class="quote-label">Оценка Полезности, Мета & Стратегия</div>
+          </div>
+          <span class="card-category-badge badge-verdict">Вердикт</span>
+        </div>
+
+        <div class="exact-quote-box verdict-quote">
+          Герой для донатеров. Необходим в пачки, в которых основному дд нужно время для разгона. Однако, если команда не в состоянии пережить первый взрывной урон врага, вернуть инициативу с данным героем не выйдет. Подходит для ПВЕ, но, если ваша команда и так живет весь бой с боссом, то необходимости в Гайе нет.
+        </div>
+
+        <div class="verdict-analysis-grid">
+          <div class="verdict-box pro">
+            <div class="verdict-box-h"><span>✦</span> Сильные стороны</div>
+            <p>
+              • Идеальна для команд с лейтовыми керри-ДД (заливает +400 энергии и +40% атаки).<br>
+              • Беспрецедентный сустейн, если бой затягивается и пати переживает опенинг.<br>
+              • Огромное собственное снижение урона (-45%) плюс анти-контроль на ульте.
+            </p>
+          </div>
+          <div class="verdict-box con">
+            <div class="verdict-box-h"><span>✖</span> Ограничения и слабости</div>
+            <p>
+              • Уязвима против агрессивного мгновенного ваншота (взрывной урон врага в секунду 0).<br>
+              • Высокий порог инвестиций для максимальной эффективности.<br>
+              • В ПВЕ избыточна, если команда уже стабильно выдерживает босса без нее.
+            </p>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>Инфографика персонажа <b>Гайя</b> • Звездный Танк • База Знаний</p>
+      <p style="margin-top: 5px; font-size: 0.78rem; opacity: 0.75;">Приятной игры!</p>
+    </footer>
+
+  </div>
+
+  <!-- Interactive Logic -->
+  <script>
+    // --- 1. Print / Download Guide Action ---
+    const downloadBtn = document.getElementById('downloadGuideBtn');
+    if (downloadBtn) {
+      downloadBtn.addEventListener('click', () => {
+        window.print();
+      });
+    }
+
+    // --- 2. Ambient Magical Dust Canvas Particles ---
+    const canvas = document.getElementById('particles-canvas');
+    const ctx = canvas.getContext('2d');
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+
+    window.addEventListener('resize', () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+
+    const particles = [];
+    const particleCount = Math.min(width > 768 ? 65 : 30, 80);
+
+    class Particle {
+      constructor() {
+        this.reset(true);
+      }
+
+      reset(initial = false) {
+        this.x = Math.random() * width;
+        this.y = initial ? Math.random() * height : height + 10;
+        this.size = Math.random() * 2.5 + 0.8;
+        this.speedY = -(Math.random() * 0.6 + 0.25);
+        this.speedX = (Math.random() - 0.5) * 0.4;
+        this.alpha = Math.random() * 0.6 + 0.2;
+        this.fadeSpeed = Math.random() * 0.005 + 0.002;
+        const colors = [
+          '242, 207, 120', // gold
+          '181, 101, 255', // violet
+          '255, 225, 140', // light gold
+          '128, 255, 194'  // emerald aura
+        ];
+        this.color = colors[Math.floor(Math.random() * colors.length)];
+      }
+
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        this.alpha -= this.fadeSpeed;
+
+        if (this.alpha <= 0 || this.y < -10 || this.x < -10 || this.x > width + 10) {
+          this.reset();
+        }
+      }
+
+      draw() {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${this.color}, ${this.alpha})`;
+        ctx.shadowBlur = 8;
+        ctx.shadowColor = `rgba(${this.color}, 0.8)`;
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    for (let i = 0; i < particleCount; i++) {
+      particles.push(new Particle());
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+      for (let i = 0; i < particles.length; i++) {
+        particles[i].update();
+        particles[i].draw();
+      }
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    // Subtle parallax on mouse move for the background
+    const bgLayer = document.getElementById('bgLayer');
+    if (bgLayer) {
+      window.addEventListener('mousemove', (e) => {
+        const moveX = (e.clientX / window.innerWidth - 0.5) * 12;
+        const moveY = (e.clientY / window.innerHeight - 0.5) * 12;
+        bgLayer.style.transform = `scale(1.03) translate(${moveX}px, ${moveY}px)`;
+      });
+    }
+  </script>
+</body>
+</html>
